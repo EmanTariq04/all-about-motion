@@ -1,116 +1,43 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
+import Button from "./Button/button";
 import styles from "./style.module.scss";
-import { AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
-import ScrollTrigger from "gsap/all";
-import gsap from "gsap";
-import Nav from "../Nav/nav";
+import { motion, AnimatePresence } from "framer-motion";
+import Nav from "./Nav/nav";
 
-export default function Index() {
-  const header = useRef(null);
+const variants = {
+  open: {
+    width: 400,
+    height: 650,
+    top: "-25px",
+    right: "-25px",
+    transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] },
+  },
+  closed: {
+    width: 100,
+    height: 40,
+    top: "0px",
+    right: "0px",
+    transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] },
+  },
+};
+
+function Index() {
   const [isActive, setIsActive] = useState(false);
-  const pathname = usePathname();
-  const button = useRef(null);
-  const burger = useRef(null);
-
-  useEffect(() => {
-    if (isActive) setIsActive(false);
-  }, [pathname]);
-
-  // useLayoutEffect(() => {
-  //   gsap.registerPlugin(ScrollTrigger);
-  //   gsap.to(burger.current, {
-  //     scrollTrigger: {
-  //       trigger: document.documentElement,
-  //       start: 0,
-  //       end: window.innerHeight,
-  //       onLeave: () => {
-  //         gsap.to(burger.current, {
-  //           scale: 1,
-  //           duration: 0.25,
-  //           ease: "power1.out",
-  //         });
-  //       },
-  //       onEnterBack: () => {
-  //         gsap.to(burger.current, {
-  //           scale: 0,
-  //           duration: 0.25,
-  //           ease: "power1.out",
-  //         });
-  //       },
-  //     },
-  //   });
-  // });
-
-  useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.to(button.current, {
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 0,
-        end: window.innerHeight,
-        onLeave: () => {
-          gsap.to(button.current, {
-            scale: 1,
-            duration: 0.25,
-            ease: "power1.out",
-          });
-        },
-        onEnterBack: () => {
-          gsap.to(button.current, {
-            scale: 0,
-            duration: 0.25,
-            ease: "power1.out",
-          });
-        },
-      },
-    });
-  });
 
   return (
-    <>
-      <div ref={header} className={styles.header}>
-        <div className={styles.logo}>
-          <p className={styles.copyright}>©</p>
-          <div className={styles.name}>
-            <p className={styles.codeBy}>Code by</p>
-            <p className={styles.dennis}>Emm</p>
-            <p className={styles.snellenberg}>aaan</p>
-          </div>
-        </div>
-        <div className={styles.nav}>
-          <div className={styles.el}>
-            <a>Work</a>
-            <div className={styles.indicator}></div>
-          </div>
-          <div className={styles.el}>
-            <a>About</a>
-            <div className={styles.indicator}></div>
-          </div>
-          <div className={styles.el}>
-            <a>Contact</a>
-            <div className={styles.indicator}></div>
-          </div>
-        </div>
-      </div>
-      <div ref={button} className={styles.headerButtonContainer}>
-        <div
-          onClick={() => {
-            setIsActive(!isActive);
-          }}
-          className={`${styles.button}`}
-        >
-          <div
-            // ref={burger}
-            className={`${styles.burger} ${
-              isActive ? styles.burgerActive : ""
-            }`}
-          ></div>
-        </div>
-      </div>
-      <AnimatePresence mode="wait">{isActive && <Nav />}</AnimatePresence>
-    </>
+    <div className={styles.header}>
+      <motion.div
+        className={styles.menu}
+        variants={variants}
+        animate={isActive ? "open" : "closed"}
+        initial="closed"
+      >
+        <AnimatePresence>{isActive && <Nav />}</AnimatePresence>
+      </motion.div>
+      <Button isActive={isActive} setIsActive={setIsActive} />
+    </div>
   );
 }
+export default Index;

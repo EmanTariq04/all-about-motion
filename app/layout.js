@@ -1,5 +1,5 @@
 import "./globals.css";
-import Index from "./components/Header";
+import Index from "./components/Header/Index";
 
 export const metadata = {
   title: "Create Next App",
@@ -10,9 +10,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <div className="relative">
         <Index />
-        </div>
         {children}
       </body>
     </html>

@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
-import Image from "next/image";
-import { useScroll, useTransform, motion } from "framer-motion";
+import Paragraph from "./components/Paragraph";
+import Word from "./components/Word";
+import Character from "./components/Character";
+
+const paragraph =
+  "Inspired by many awwwards websites that use this effect to create a nice entrance for their content. The animation is triggered by the scroll position using the useScroll hook from Framer Motion. The opacity of each word or character is modified based on the scroll progress, creating a smooth and visually appealing animation as the user scrolls through the page.";
 
 export default function Home() {
-  const container = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: container,
-    offset: ["start start", "end end"],
-  });
-
   useEffect(() => {
     const lenis = new Lenis();
 
@@ -24,38 +22,12 @@ export default function Home() {
   });
 
   return (
-    <main ref={container} className="relative h-[200vh]">
-      <Section1 scrollYProgress={scrollYProgress} />
-      <Section2 scrollYProgress={scrollYProgress} />
+    <main className="">
+      <div style={{ height: "100vh" }}></div>
+      {/* <Paragraph value={paragraph} /> */}
+      {/* <Word value={paragraph} /> */}
+      <Character value={paragraph} />
+      <div style={{ height: "100vh" }}></div>
     </main>
   );
 }
-
-const Section1 = ({ scrollYProgress }) => {
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.8]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [0, -5]);
-
-  return (
-    <motion.div style={{scale, rotate}} className="sticky top-0 h-screen bg-[#C72626] text-[3.5vw] flex flex-col items-center justify-center text-white pb-[10vh]">
-      <p>Scroll Perspective</p>
-      <div className="flex gap-4">
-        <p>Section</p>
-        <div className="relative w-[12.5vw]">
-          <Image alt="img" src={"/images/c2montreal.png"} fill />
-        </div>
-        <p>Transition</p>
-      </div>
-    </motion.div>
-  );
-};
-
-const Section2 = ({ scrollYProgress }) => {
-  const scale = useTransform(scrollYProgress, [0, 1], [ 0.8, 1]);
-  const rotate = useTransform(scrollYProgress, [0, 1], [5, 0]);
-
-  return (
-    <motion.div style={{scale, rotate}} className="relative h-screen">
-      <Image src={"/images/powell.jpg"} alt="img" fill />
-    </motion.div>
-  );
-};

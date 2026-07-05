@@ -1,49 +1,53 @@
 "use client";
 
-import styles from "./page.module.scss";
 import { useEffect, useState } from "react";
+import Lenis from "@studio-freight/lenis";
+import { motion } from "framer-motion";
+import styles from "./page.module.scss";
+import Header from "./components/Header";
+import Menu from "./components/Menu";
+import PixelBackground from "./components/pixelBackground/centered";
+import HorizontalPixelBackground from "./components/pixelBackground/horizontal";
+import VerticalPixelBackground from "./components/pixelBackground/vertical";
 
 export default function Home() {
-  const [windowsWidth, setWindowsWidth] = useState(0);
+  const [menuIsActive, setMenuIsActive] = useState(false);
+  // const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
 
-  const getBlocks = () => {
-    const blockSize = windowsWidth * 0.05;
-    const nbOfBlocks = Math.ceil(window.innerHeight / blockSize);
-    return [...Array(nbOfBlocks).keys()].map((_, index) => {
-      return (
-        <div key={index} onMouseEnter={(e) => colorize(e.currentTarget)}></div>
-      );
-    });
-  };
+  // const updateDimensions = () => {
+  //   const { innerWidth, innerHeight } = window;
+  //   setDimensions({width: innerWidth, height: innerHeight})
+  // }
 
-  const colorize = (el) => {
-    el.style.backgroundColor = "black";
-
-    setTimeout(() => {
-      el.style.backgroundColor = "transparent";
-    }, 300);
-  };
-
+  //   useEffect( () => {
+  //   updateDimensions();
+  //   window.addEventListener('resize', updateDimensions);
+  //   return () => window.removeEventListener('resize', updateDimensions)
+  // }, [])
+  
   useEffect(() => {
-    setWindowsWidth(window.innerWidth);
+    const lenis = new Lenis();
+
+    lenis.on("scroll", ({ scroll }) => {
+      document.documentElement.scrollTop = scroll;
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+    return () => lenis.destroy();
   }, []);
 
   return (
-    <div className={styles.container}>
-      {/* <div className={styles.body}>
-        <p>We specialize in turning space into complexe shapes</p>
-      </div> */}
-
-      <div className={styles.grid}>
-        {windowsWidth > 0 &&
-          [...Array(20).keys()].map((_, index) => {
-            return (
-              <div key={"b_" + index} className={styles.column}>
-                {getBlocks()}
-              </div>
-            );
-          })}
-      </div>
-    </div>
+    <main className={styles.main}>
+      <Header menuIsActive={menuIsActive} setMenuIsActive={setMenuIsActive} />
+      {/* <Menu menuIsActive={menuIsActive} /> */}
+      {/* <PixelBackground menuIsActive={menuIsActive} /> */}
+      {/* <HorizontalPixelBackground menuIsActive={menuIsActive} /> */}
+      <VerticalPixelBackground menuIsActive={menuIsActive} />
+    </main>
   );
 }

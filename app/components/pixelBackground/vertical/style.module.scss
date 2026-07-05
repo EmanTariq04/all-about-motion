@@ -1,0 +1,17 @@
+.pixelBackground {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  flex-direction: column;
+  .row {
+    height: 10vh;
+    width: 100%;
+    display: flex;
+
+    .block {
+      height: 100%;
+      width: 10vh;
+      background-color: #000;
+    }
+  }
+}

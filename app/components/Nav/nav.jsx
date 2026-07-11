@@ -1,73 +1,48 @@
-"use client";
-
-import { useState } from "react";
 import styles from "./style.module.scss";
 import { motion } from "framer-motion";
-import { usePathname } from "next/navigation";
-import { menuSlide } from "../Header/anim";
-import NavLink from "./Link/link";
-import Curve from "./Curve/curve";
+import { links, footerLinks } from "./data";
+import { perspective, slideIn } from "./anim";
 
-const navItems = [
-  {
-    title: "Home",
-    href: "/",
-  },
-  {
-    title: "Work",
-    href: "/work",
-  },
-  {
-    title: "About",
-    href: "/about",
-  },
-  {
-    title: "Contact",
-    href: "/contact",
-  },
-];
-
-export default function Nav() {
-  const pathname = usePathname();
-  const [selectedIndicator, setSelectedIndicator] = useState(pathname);
-
+export default function index() {
   return (
-    <motion.div
-      variants={menuSlide}
-      initial="initial"
-      animate="enter"
-      exit="exit"
-      className={styles.menu}
-    >
+    <div className={styles.nav}>
       <div className={styles.body}>
-        <div
-          onMouseLeave={() => {
-            setSelectedIndicator(pathname);
-          }}
-          className={styles.nav}
-        >
-          <div className={styles.header}>
-            <p>Navigation</p>
-          </div>
-          {navItems.map((data, index) => {
-            return (
-              <NavLink
-                key={index}
-                data={{ ...data, index }}
-                isActive={selectedIndicator == data.href}
-                setSelectedIndicator={setSelectedIndicator}
-              ></NavLink>
-            );
-          })}
-        </div>
-        <div className={styles.footer}>
-          <a>Awwwards</a>
-          <a>Instagram</a>
-          <a>Dribble</a>
-          <a>LinkedIn</a>
-        </div>
+        {links.map((link, i) => {
+          const { title, href } = link;
+          return (
+            <div key={`b_${i}`} className={styles.linkContainer}>
+              <motion.div
+                href={href}
+                custom={i}
+                variants={perspective}
+                initial="initial"
+                animate="enter"
+                exit="exit"
+              >
+                <a>{title}</a>
+              </motion.div>
+            </div>
+          );
+        })}
       </div>
-      <Curve />
-    </motion.div>
+      <motion.div className={styles.footer}>
+        {footerLinks.map((link, i) => {
+          const { title, href } = link;
+
+          return (
+            <motion.a
+              variants={slideIn}
+              custom={i}
+              initial="initial"
+              animate="enter"d
+              exit="exit"
+              key={`f_${i}`}
+            >
+              {title}
+            </motion.a>
+          );
+        })}
+      </motion.div>
+    </div>
   );
 }

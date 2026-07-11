@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Index from "./components/Projects";
+// import Index from "./components/Projects";
 import LandingPage from "./components/Landing/landingPage";
-import Description from "./components/Description/description";
-import SlidingImages from "./components/SlidingImages/slidingImages";
-import Contact from "./components/Footer/contact";
-import Preloader from "./components/Preloader/Preloader";
+
 import { AnimatePresence } from "framer-motion";
 
 export default function Home() {
@@ -29,15 +26,12 @@ export default function Home() {
   return (
     <>
       <AnimatePresence mode="wait">
-        {isLoading && <Preloader />}
       </AnimatePresence>
       <LandingPage />
-      <Description />
       <section ref={sectionRef} className="relative">
-        <Index />
+        {/* <Index /> */}
       </section>
-      <SlidingImages />
-      <Contact />
+   
     </>
   );
 }

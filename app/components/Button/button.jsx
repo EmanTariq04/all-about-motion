@@ -1,64 +1,37 @@
-"use client";
+import { motion } from 'framer-motion';
+import styles from './style.module.scss';
+import { TextAlignJustify, X } from 'lucide-react';
 
-import { useEffect, useRef } from "react";
-import styles from "./style.module.scss";
-import gsap from "gsap";
-import Magnetic from "../Magnetic/Magnetic";
-
-export default function Button({
-  children,
-  backgroundColor = "#455CE9",
-  ...attributes
-}) {
-  const circle = useRef(null);
-  let timeline = useRef(null);
-  let timeoutId = null;
-  useEffect(() => {
-    timeline.current = gsap.timeline({ paused: true });
-    timeline.current
-      .to(
-        circle.current,
-        { top: "-25%", width: "150%", duration: 0.4, ease: "power3.in" },
-        "enter",
-      )
-      .to(
-        circle.current,
-        { top: "-150%", width: "125%", duration: 0.25 },
-        "exit",
-      );
-  }, []);
-
-  const manageMouseEnter = () => {
-    if (timeoutId) clearTimeout(timeoutId);
-    timeline.current.tweenFromTo("enter", "exit");
-  };
-
-  const manageMouseLeave = () => {
-    timeoutId = setTimeout(() => {
-      timeline.current.play();
-    }, 300);
-  };
-
+export default function Button({isActive, toggleMenu}) {
   return (
-    <Magnetic>
-      <div
-        className={styles.roundedButton}
-        style={{ overflow: "hidden" }}
-        onMouseEnter={() => {
-          manageMouseEnter();
-        }}
-        onMouseLeave={() => {
-          manageMouseLeave();
-        }}
-        {...attributes}
-      >
-        {children}
-        <div
-          ref={circle}
-          style={{ backgroundColor }}
-          className={styles.circle}
-        ></div>
-      </div>
-    </Magnetic>
-  );
+    <div className={styles.button}>
+        <motion.div 
+            className={styles.slider}
+            animate={{top: isActive ? "-100%" : "0%"}}
+            transition={{ duration: 0.5, type: "tween", ease: [0.76, 0, 0.24, 1]}}
+        >
+            <div 
+                className={styles.el}
+                onClick={() => {toggleMenu()}}
+            >
+                <PerspectiveText content={<TextAlignJustify size={20} />} />
+            </div>
+            <div 
+                className={styles.el}
+                onClick={() => {toggleMenu()}}
+            >
+                <PerspectiveText content={<X size={20} />} />
+            </div>
+        </motion.div>
+    </div>
+  )
+}
+
+function PerspectiveText({content}) {
+    return (    
+        <div className={styles.perspectiveText}>
+            <p>{content}</p>
+            <p>{content}</p>
+        </div>
+    )
 }
